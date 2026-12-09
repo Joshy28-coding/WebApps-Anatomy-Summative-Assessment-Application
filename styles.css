@@ -1,0 +1,121 @@
+/* ==========================================================================
+   ThrivePoint — Design Tokens
+   ========================================================================== */
+:root{
+  --green-900:#0f2c22;
+  --green-800:#153a2c;
+  --green-700:#1e4a3a;
+  --green-600:#2b6350;
+  --gold:#c9974a;
+  --gold-light:#e3c477;
+  --gold-dark:#a97f2f;
+  --cream:#f4efe1;
+  --cream-2:#eaf2e6;
+  --white:#ffffff;
+  --ink:#1c2420;
+  --muted:#5c6862;
+  --line:#e3ddc9;
+  --red:#a83a3a;
+  --shadow-sm:0 4px 16px rgba(15,44,34,.08);
+  --shadow-md:0 14px 40px rgba(15,44,34,.14);
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --container:1180px;
+  --font-head:'calibri',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{font-family:var(--font-head);margin:0 0 .5em;line-height:1.2;color:var(--green-900);}
+p{margin:0 0 1em;color:var(--muted);}
+button{font-family:inherit;cursor:pointer;}
+input,textarea,select{font-family:inherit;font-size:1rem;}
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;
+}
+:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px;}
+
+[id]{scroll-margin-top:104px;}
+
+.section{padding:88px 0;}
+.section-title{font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:700;}
+.section-title.center{text-align:center;}
+.section-sub{max-width:560px;color:var(--muted);}
+.section-sub.center{margin:0 auto 44px;text-align:center;}
+.on-dark{color:var(--white);}
+.on-dark.section-sub{color:#cfe3d9;}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 26px;border-radius:999px;
+  font-weight:600;font-size:.95rem;border:2px solid transparent;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-dark{background:var(--green-900);color:var(--white);}
+.btn-dark:hover{background:var(--green-800);box-shadow:var(--shadow-sm);}
+.btn-gold{background:transparent;border-color:var(--gold-light);color:var(--gold-light);}
+.btn-gold:hover{background:rgba(227,196,119,.12);}
+.btn.full{width:100%;justify-content:center;}
+
+/* ==========================================================================
+   Top ribbon + Header
+   ========================================================================== */
+.topbar{
+  background:var(--green-900);color:var(--gold-light);
+  text-align:center;font-size:.78rem;letter-spacing:.04em;
+  padding:8px 16px;font-weight:500;
+}
+
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:center;
+  height:76px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;width:230px;}
+.logo-img-white{display:flex;align-items:center;margin-bottom:10px;width:300px;}
+.logo-text .accent{color:var(--gold-dark);}
+.logo.on-dark .logo-text{color:var(--white);}
+.logo.on-dark .accent{color:var(--gold-light);}
+
+.main-nav{display:flex;align-items:center;gap:18px;font-weight:500;font-size:.95rem;}
+.main-nav a{color:var(--ink);position:relative;padding:6px 0;}
+.main-nav a:hover{color:var(--green-700);}
+.nav-cta{margin-left:auto;flex-shrink:0;}
+.nav-cta img{height:55px;}
+.nav-toggle{
+  display:none;flex-direction:column;justify-content:right;gap:5px;
+  width:40px;height:40px;background:none;border:none;margin-left:8px;
+}
