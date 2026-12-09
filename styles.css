@@ -101,7 +101,7 @@ input,textarea,select{font-family:inherit;font-size:1rem;}
   border-bottom:1px solid var(--line);
 }
 .header-inner{
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;justify-content:center; background:var(--red-200); border-radius:var(--radius-lg);padding:0 14px;
   height:76px;
 }
 .logo{display:flex;align-items:center;gap:10px;flex-shrink:0;width:230px;}
@@ -123,6 +123,6 @@ input,textarea,select{font-family:inherit;font-size:1rem;}
 .welcome-section {
   text-align: center;
   padding: 150px 20px;
-  background-color: var(--cream-2);
+  background-color: var(--red-50);
   border-radius: var(--radius-md);
 }
