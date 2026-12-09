@@ -2,18 +2,18 @@
    ThrivePoint — Design Tokens
    ========================================================================== */
 :root{
-  --green-900:#0f2c22;
-  --green-800:#153a2c;
-  --green-700:#1e4a3a;
-  --green-600:#2b6350;
-  --gold:#c9974a;
-  --gold-light:#e3c477;
-  --gold-dark:#a97f2f;
-  --cream:#f4efe1;
-  --cream-2:#eaf2e6;
-  --white:#ffffff;
-  --ink:#1c2420;
-  --muted:#5c6862;
+  --red-950:#500000;
+  --red-800:#900C0C;
+  --red-700:#AF0505;
+  --red-600:#DB0000;
+  --red-500:#DB0000;
+  --red-400:#FC0606;
+  --red-300:#FC0606;
+  --red-300:#FF9595;
+  --red-200:#FFC1C1;
+  --red-100:#FFDDDD;
+  --red-50:#FFF0F0;
+  --muted-red:#964041;
   --line:#e3ddc9;
   --red:#a83a3a;
   --shadow-sm:0 4px 16px rgba(15,44,34,.08);
@@ -118,4 +118,11 @@ input,textarea,select{font-family:inherit;font-size:1rem;}
 .nav-toggle{
   display:none;flex-direction:column;justify-content:right;gap:5px;
   width:40px;height:40px;background:none;border:none;margin-left:8px;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 150px 20px;
+  background-color: var(--cream-2);
+  border-radius: var(--radius-md);
 }
