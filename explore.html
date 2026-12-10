@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="scripts/eventscript.js" defer></script>
+    <title>Explore Human Anatomy | Study Anatomy</title>
+</head>
+<body>
+    <header class="site-header" id="site-header">
+        <div class="header-container header-inner brand-header-inner">
+            <a class="site-logo" href="index.html" aria-label="Study Anatomy home">
+                <img src="resources/Study%20Anatomy.png" alt="Study Anatomy">
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="explore.html" aria-current="page">Explore</a>
+                <a href="/index.html#nz-pathway">Library</a>
+                <a href="/about.html">Your Notes</a>
+                <a href="/contact.html">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+<main class="explorer-page">
+    <div class="explorer-heading">
+        <p class="eyebrow">INTERACTIVE ANATOMY</p>
+        <h1>Explore the human body</h1>
+        <p>Select a marker to learn more about the muscles beneath the surface.</p>
+    </div>
+
+    <section class="anatomy-workspace" aria-label="Interactive human anatomy explorer">
+        <div class="body-info" id="bodyInfo" aria-labelledby="bodypart_Title">
+            <img class="info-image" src="resources/muscular_system.avif" alt="Muscular system reference">
+            <p class="info-label" id="bodypart_Category">MUSCULAR SYSTEM</p>
+            <h2 id="bodypart_Title">Choose a body part</h2>
+            <p id="bodypart_Description">Select one of the markers on the figure to see a short introduction and key facts.</p>
+            <ul class="body-facts" id="bodypart_Facts">
+                <li>Tap a marker to get started</li>
+                <li>Use the layer control to view available systems</li>
+                <li>More anatomy layers can be added</li>
+            </ul>
+        </div>
+
+        <div class="body-viewer">
+            <div class="body-figure">
+                <img src="resources/muscular_system.avif" alt="Front view of the human muscular system" class="body-image">
+                <button class="body-marker marker-head" type="button" data-part="head" aria-label="Learn about the brain"></button>
+                <button class="body-marker marker-chest" type="button" data-part="chest" aria-label="Learn about the heart and lungs"></button>
+                <button class="body-marker marker-abdomen" type="button" data-part="abdomen" aria-label="Learn about the digestive system"></button>
+            </div>
+            <p class="viewer-caption">Select a marker to explore a body region</p>
+        </div>
+
+        <div class="layer-control">
+            <button class="layer-toggle" id="layerToggle" type="button" aria-expanded="false" aria-controls="layerMenu">
+                Layers
+            </button>
+            <div class="layer-menu" id="layerMenu" hidden>
+                <p class="layer-menu-title">Body layers</p>
+                <button class="layer-option is-selected" type="button" aria-pressed="true" data-layer="muscular">
+                    Muscular system <span>Available</span>
+                </button>
+                <button class="layer-option" type="button" disabled>
+                    Skeletal system <span>Coming soon</span>
+                </button>
+                <button class="layer-option" type="button" disabled>
+                    Circulatory system <span>Coming soon</span>
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
