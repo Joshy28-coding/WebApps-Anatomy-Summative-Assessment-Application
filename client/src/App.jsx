@@ -1,5 +1,5 @@
 import './App.css'
-import Library from '/src/pages/Libaray.jsx'
+import Library from '/src/pages/Explore.jsx'
 
 function App() {
   return (
