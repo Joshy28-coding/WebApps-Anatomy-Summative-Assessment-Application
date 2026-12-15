@@ -1,0 +1,56 @@
+
+/* Study Anatomy global styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --red-950: #500000;
+  --red-800: #900C0C;
+  --red-200: #FFC1C1;
+  --red-100: #FFDDDD;
+  --red-50: #FFF0F0;
+  --text-dark: #602D32;
+  --radius-lg: 20px;
+  --container: 1180px;
+  --font-heading: Calibri, sans-serif;
+  --font-body: Inter, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  line-height: 1.6;
+  background: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
