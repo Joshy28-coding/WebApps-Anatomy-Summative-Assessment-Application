@@ -14,10 +14,16 @@ const anatomyTopicSchema = new mongoose.Schema({
     enum: ["Organ", "Body System"]
   },
 
+  region: {
+    type: String,
+    required: true,
+    enum: ["Head", "Chest", "Abdomen"]
+  },
+
   system: {
     type: String,
     required: true,
-    trim: true
+    trim: true,
   },
 
   description: {
