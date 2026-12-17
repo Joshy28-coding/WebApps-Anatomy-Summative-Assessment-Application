@@ -1,40 +1,60 @@
-import { useState } from 'react'
-
-const bodyPartDetails = {
-  head: {
-    title: "The Brain",
-    description: "The brain is the control center of the body, responsible for processing information and coordinating actions.",
-    facts: [
-      "The brain is the control center of the body",
-      "It processes information from the senses",
-      "It coordinates movement and behavior"
-    ]
-  },
-
-  chest: {
-    title: "The Heart and Lungs",
-    description: "The heart pumps blood throughout the body, while the lungs facilitate breathing.",
-    facts: [
-      "The heart is a muscular organ that pumps blood",
-      "The lungs are responsible for gas exchange",
-      "They work together to maintain oxygen levels in the body"
-    ]
-  },
-
-  abdomen: {
-    title: "The Digestive System",
-    description: "The digestive system breaks down food and absorbs nutrients.",
-    facts: [
-      "The stomach acid helps break down food",
-      "The intestines absorb nutrients from digested food",
-      "The liver processes nutrients and detoxifies the body"
-    ]
-  }
-}
+import { useState, useEffect } from 'react'
 
 function Explore() {
   const [selectedPart, setSelectedPart] = useState(null)
   const [layerOpen, setLayerOpen] = useState(false)
+  const [anatomyTopics, setAnatomyTopics] = useState([])
+  const [selectedLayer, setSelectedLayer] = useState('muscular')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+  async function fetchAnatomyTopics() {
+    try {
+      const response = await fetch('/api/anatomy')
+
+      if (!response.ok) {
+        throw new Error('Failed to retrieve anatomy topics.')
+      }
+
+      const result = await response.json()
+
+      setAnatomyTopics(result.data)
+
+    } catch (error) {
+      setError(error.message)
+
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchAnatomyTopics()
+  }, [])
+
+  
+  const illustrationPath = {
+    muscular: '/resources/body_muscle.png',
+    skeletal: '/resources/body_skeleton.png',
+    digestive: '/resources/system_digestive.png',
+    circulatory: '/resources/system_circulatory.png',
+    nervous: '/resources/system_nervous.png'
+  }[selectedLayer]
+
+  const selectedRegion = {
+    head: 'Head',
+   chest: 'Chest',
+    abdomen: 'Abdomen'
+  }[selectedPart]
+
+  const bodySystems = ['Muscular', 'Skeletal', 'Digestive']
+  const uppercaseSystems = bodySystems.map(
+    system => system.toUpperCase()
+  )
+
+  const selectedTopics = anatomyTopics.filter(
+    topic => topic.region === selectedRegion
+)
 
 
   return (
@@ -49,11 +69,11 @@ function Explore() {
         {/* Body information panel */}
         <div className="body-info">
 
-          <img className="info-image" src="/resources/body_muscle.png" alt="Muscular system reference"/>
-          <p className="info-label">MUSCULAR SYSTEM</p>
+          <img className="info-image" src={illustrationPath}/>
+          <p className="info-label">{selectedLayer.toUpperCase()} System.</p>
 
-          <h2>{selectedPart? bodyPartDetails[selectedPart].title: 'Choose a body part'}</h2>
-          <p>{selectedPart? bodyPartDetails[selectedPart].description: 'Select one of the markers on the figure to see a short introduction and key facts.'}</p>
+          <h2>{selectedPart ? selectedTopics[0]?.name : 'Select a body region'}</h2>
+          <p>{selectedPart ? selectedTopics[0]?.description : 'Select one of the markers on the figure to see a short introduction and key facts.'}</p>
 
         </div>
 
@@ -61,7 +81,7 @@ function Explore() {
         <div className="body-viewer">
           <div className="body-figure">
 
-            <img src="/resources/body_muscle.png" alt="Front view of the human muscular system" className="body-image"/>
+            <img className="body-image" src={illustrationPath} alt={`Front view of the ${selectedLayer} system`} />
 
             <button className="body-marker marker-head" type="button" aria-label="Learn about the brain" onClick={() => setSelectedPart('head')}/>
 
@@ -110,6 +130,7 @@ function Explore() {
                 className="layer-option is-selected"
                 type="button"
                 aria-pressed="true"
+                onClick={() => setSelectedLayer('muscular')}
               >
                 Muscular system <span>Available</span>
               </button>
@@ -117,18 +138,35 @@ function Explore() {
               <button
                 className="layer-option"
                 type="button"
-                disabled
+                onClick={() => setSelectedLayer('skeletal')}
               >
-                Skeletal system <span>Coming soon</span>
+                Skeletal system <span>Available</span>
               </button>
 
               <button
                 className="layer-option"
                 type="button"
-                disabled
+                onClick={() => setSelectedLayer('digestive')}
               >
-                Circulatory system <span>Coming soon</span>
+                Digestive system <span>Available</span>
               </button>
+
+              <button
+                className="layer-option"
+                type="button"
+                onClick={() => setSelectedLayer('circulatory')}
+              >
+                Circulatory system <span>Available</span>
+              </button>
+
+              <button
+                className="layer-option"
+                type="button"
+                onClick={() => setSelectedLayer('nervous')}
+              >
+                Nervous system <span>Available</span>
+              </button>
+
 
             </div>
           )}
