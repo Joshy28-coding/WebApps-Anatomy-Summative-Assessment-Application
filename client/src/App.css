@@ -57,6 +57,13 @@
   font-size: 1.45rem;
 }
 
+.part-region {
+  margin: -4px 0 10px;
+  color: #900C0C;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .body-info > p:not(.info-label) {
   color: #514346;
   font-size: 0.92rem;
@@ -111,24 +118,10 @@
 }
 
 .body-marker:hover,
-.body-marker:focus-visible {
+.body-marker:focus-visible,
+.body-marker[aria-pressed="true"] {
   transform: translate(-50%, -50%) scale(1.2);
   box-shadow: 0 0 0 6px rgba(228, 0, 25, 0.18);
-}
-
-.marker-head {
-  top: 7%;
-  left: 50%;
-}
-
-.marker-chest {
-  top: 24%;
-  left: 50%;
-}
-
-.marker-abdomen {
-  top: 40%;
-  left: 50%;
 }
 
 .viewer-caption {
