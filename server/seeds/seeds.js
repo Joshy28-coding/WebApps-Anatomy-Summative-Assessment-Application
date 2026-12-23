@@ -14,11 +14,13 @@ dotenv.config();
 async function seedAnatomy() {
   try {
     // Load the connection string from the environment before making database queries.
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI, {
+      dbName: "study_anatomy"
+    });
 
     console.log("Connected to MongoDB");
 
-    // Keep saved part documents by name so body-system entries can reference their MongoDB IDs.
+    // SAVING!! Keep saved part documents by name so body-system entries can reference their MongoDB IDs.
     const savedParts = {};
 
     for (const part of anatomicalParts) {
