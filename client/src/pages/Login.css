@@ -1,0 +1,208 @@
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  background: var(--login-surface);
+  color: var(--login-ink);
+}
+
+.login-art {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(55, 24, 27, 0.54), rgba(55, 24, 27, 0.54)),
+    url('/resources/unused_images/cardiovascular_system.png') center 35% / cover;
+}
+
+.login-art-logo {
+  width: min(58%, 320px);
+  opacity: 0.66;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+}
+
+.login-panel {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 48px;
+  background: var(--login-surface);
+}
+
+.login-content {
+  width: min(100%, 460px);
+}
+
+.login-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.login-heading h1 {
+  margin: 0;
+  color: var(--login-pink-strong);
+  font-family: var(--font-body);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.login-logo {
+  width: clamp(140px, 18vw, 190px);
+  height: auto;
+}
+
+.login-form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-field {
+  display: grid;
+  gap: 4px;
+  color: var(--login-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.login-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  outline: none;
+  background: var(--login-input);
+  color: var(--login-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.login-field input:focus {
+  border-color: var(--login-pink-strong);
+  box-shadow: 0 0 0 3px rgba(232, 47, 74, 0.14);
+}
+
+.login-forgot-link {
+  justify-self: end;
+  margin-top: 0;
+  color: var(--login-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.login-forgot-link:hover,
+.login-forgot-link:focus-visible {
+  color: var(--login-pink-strong);
+  text-decoration: underline;
+}
+
+.login-submit,
+.login-google {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 500px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2);
+}
+
+.login-submit {
+  margin-top: -6px;
+  background: var(--login-ink);
+  color: white;
+}
+
+.login-submit:hover {
+  background: var(--login-ink-hover);
+}
+
+.login-google {
+  position: relative;
+  width: 100%;
+  margin-top: 28px;
+  background: var(--login-pink);
+  color: var(--login-ink);
+}
+
+.login-google:hover {
+  background: var(--login-pink-hover);
+}
+
+.google-mark {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  transform: translateX(-110px);
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.google-mark img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.login-switch {
+  margin: 18px 0 0;
+  color: var(--login-muted);
+  text-align: center;
+}
+
+.login-switch span {
+  color: inherit;
+  font-weight: 500;
+}
+
+.login-submit:focus-visible,
+.login-google:focus-visible {
+  outline: 3px solid var(--login-pink-strong);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-art {
+    min-height: 220px;
+    background-position: center 32%;
+  }
+
+  .login-art-logo {
+    width: min(45%, 220px);
+  }
+
+  .login-panel {
+    min-height: auto;
+    padding: 36px 24px 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-heading {
+    gap: 12px;
+  }
+
+  .login-logo {
+    width: 120px;
+  }
+}
