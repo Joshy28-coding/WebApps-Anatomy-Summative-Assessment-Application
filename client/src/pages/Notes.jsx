@@ -15,16 +15,6 @@ function Notes() {
         console.log(note)
     }
 
-    // const inputHeading = useRef();
-    // const inputPageLink = useRef();
-    // const inputDescription = useRef();
-
-    // const createNote = () => {
-    //     console.log(inputHeading.current.value);
-    //     console.log(inputPageLink.current.value);
-    //     console.log(inputDescription.current.value);
-    // };
-
     useEffect(() => {
         async function loadNotes() {
             try {
