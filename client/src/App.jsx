@@ -6,6 +6,7 @@ function App() {
   return (
     <div className="app">
       <Notes />
+      <Login />
     </div>
   )
 }
