@@ -1,13 +1,17 @@
-import './notes.css'
+import { EditModal } from '../components/EditModal'
+import '../notes.css'
 import { useState, useEffect, useRef } from 'react'
 
 function Notes() {
+    const [notes, setNotes] = useState([])
     const [heading, setHeading] = useState('')
     const [description, setDescription] = useState('')
     const [linkPage, setLinkPage] = useState('')
-    // const [loading, setLoading] = useState(true)
-    const [notes, setNotes] = useState([])
+
+    const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
+
+    const [editModalOpen, setEditModalOpen] = useState('false')
 
     const submitNote = (e) => {
         e.preventDefault()
@@ -89,7 +93,7 @@ function Notes() {
                             required>
                         </textarea>
                     
-                        <button type="submit" onClick={createNote}><i class="fa-solid fa-plus"></i> Create Note</button>
+                        <button type="submit" onClick={createNote}>Create Note</button>
                     </form>
                 </div>
             </div>
@@ -104,25 +108,34 @@ function Notes() {
 
             <div className="note-cards-grid">
                 {/* Creating note (NOTE THE PLACEHOLDERS) */}
-                {notes.map((placeholderValue) => {
+                {notes.map((note) => {
                     return ([
                         <div className="note-card">
-                            <h3 key={placeholderValue.key}>
-                                {placeholderValue.placeholderCallKey}
+                            <h3 key={note.heading}>
+                                {note.heading}
                             </h3>
 
                             <div className="connected-page">
-                                <button type="button" key={placeholderValue.key}>
-                                    {placeholderValue.placeholderCallKey}
+                                <button type="button" key={note.linkPage}>
+                                    {note.linkPage}
                                 </button> {/* Part that displays connected page */}                 
                             </div>
 
-                            <p key={placeholderValue.key}>
-                                {placeholderValue.placeholderCallKey}
+                            <p key={note.description}>
+                                {note.description}
                             </p>
 
-                            <button type="button">Edit Note <i className="fa-solid fa-pen-to-square"></i></button>
-                            <button type="button">Delete Note <i className="fa-solid fa-xmark"></i></button>
+                            {/* EDIT: Open Modal */}
+                            <button type="button" onClick={() => setEditModalOpen(true)}>Edit Note</button>
+
+                            {/* Set Up prop to close Modal */}
+                            {editModalOpen && (<EditModal 
+                                closeEditModal={() => {
+                                    setEditModalOpen(false);
+                                }}
+                            />)}
+
+                            <button type="button">Delete Note</button>
                         </div>                            
                     ])
                 })}
