@@ -2,6 +2,7 @@
 /* Study Anatomy global styles */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import './components/Navbar.css';
 
 :root {
   --red-950: #500000;
@@ -10,6 +11,14 @@
   --red-100: #FFDDDD;
   --red-50: #FFF0F0;
   --text-dark: #602D32;
+  --login-surface: #ffffff;
+  --login-ink: #171717;
+  --login-ink-hover: #343434;
+  --login-input: #e4e4e4;
+  --login-pink: #ffb8bb;
+  --login-pink-hover: #ffa4a9;
+  --login-pink-strong: #e82f4a;
+  --login-muted: #929292;
   --radius-lg: 20px;
   --container: 1180px;
   --font-heading: Calibri, sans-serif;

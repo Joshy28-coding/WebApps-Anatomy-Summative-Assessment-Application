@@ -1,79 +1,112 @@
 import { useState, useEffect } from 'react'
 
 function Explore() {
+  const [bodySystems, setBodySystems] = useState({})
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
   const [selectedPart, setSelectedPart] = useState(null)
   const [layerOpen, setLayerOpen] = useState(false)
-  const [anatomyTopics, setAnatomyTopics] = useState([])
   const [selectedLayer, setSelectedLayer] = useState('muscular')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
 
   useEffect(() => {
-  async function fetchAnatomyTopics() {
-    try {
-      const response = await fetch('/api/anatomy')
+    async function fetchBodySystems() {
+      try {
+        const response = await fetch('/api/body-systems')
 
-      if (!response.ok) {
-        throw new Error('Failed to retrieve anatomy topics.')
+        if (!response.ok) {
+          throw new Error('Failed to retrieve body systems.')
+        }
+
+        const result = await response.json()
+
+        // Convert the returned systems into an object using their keys.
+        const systemsByKey = Object.fromEntries(
+          result.data.map(system => [
+            system.key,
+            {
+              ...system,
+
+              // Convert database relationships into the marker format Explorer uses.
+              markers: system.parts.map(item => ({
+                id: item.part._id,
+                name: item.part.name,
+                region: item.part.region,
+                description: item.part.description,
+                facts: item.part.facts,
+                position: item.markerPosition
+              }))
+            }
+          ])
+        )
+
+        setBodySystems(systemsByKey)
+
+      } catch (error) {
+        setError(error.message)
+      } finally {
+        setLoading(false)
       }
-
-      const result = await response.json()
-
-      setAnatomyTopics(result.data)
-
-    } catch (error) {
-      setError(error.message)
-
-    } finally {
-      setLoading(false)
     }
-  }
 
-  fetchAnatomyTopics()
+    fetchBodySystems()
   }, [])
 
-  
-  const illustrationPath = {
-    muscular: '/resources/body_muscle.png',
-    skeletal: '/resources/body_skeleton.png',
-    digestive: '/resources/system_digestive.png',
-    circulatory: '/resources/system_circulatory.png',
-    nervous: '/resources/system_nervous.png'
-  }[selectedLayer]
+  function selectLayer(layer) {
+    setSelectedLayer(layer)
+    setSelectedPart(null)
+  }
 
-  const selectedRegion = {
-    head: 'Head',
-   chest: 'Chest',
-    abdomen: 'Abdomen'
-  }[selectedPart]
+  // Display a message while the API request is running
+  if (loading) {
+    return <p>Loading body systems...</p>
+  }
 
-  const bodySystems = ['Muscular', 'Skeletal', 'Digestive']
-  const uppercaseSystems = bodySystems.map(
-    system => system.toUpperCase()
+  // Display an error if the API request fails
+  if (error) {
+    return <p>Error: {error}</p>
+  }
+
+  const currentSystem = bodySystems[selectedLayer]
+
+  if (!currentSystem) {
+    return <p>Body system not found.</p>
+  }
+
+  const selectedMarker = currentSystem.markers.find(
+  marker => marker.id === selectedPart
   )
-
-  const selectedTopics = anatomyTopics.filter(
-    topic => topic.region === selectedRegion
-)
-
 
   return (
     <main className="explorer-page">
 
       <div className="explorer-heading">
         <h1>Explore the human body</h1>
-        <p>Select a marker to learn more about the muscles beneath the surface.</p>
+        <p>Select a body system, then choose a marker to explore one of its parts.</p>
       </div>
 
       <section className="anatomy-workspace">
         {/* Body information panel */}
         <div className="body-info">
 
-          <img className="info-image" src={illustrationPath}/>
-          <p className="info-label">{selectedLayer.toUpperCase()} System.</p>
+          <img
+            className="info-image"
+            src={currentSystem.image}
+            alt={`${currentSystem.title} illustration`}
+          />
+          <p className="info-label">{currentSystem.title.toUpperCase()}</p>
 
-          <h2>{selectedPart ? selectedTopics[0]?.name : 'Select a body region'}</h2>
-          <p>{selectedPart ? selectedTopics[0]?.description : 'Select one of the markers on the figure to see a short introduction and key facts.'}</p>
+          <h2>{selectedMarker ? selectedMarker.name : currentSystem.title}</h2>
+          {selectedMarker && (
+            <p className="part-region">{selectedMarker.region}</p>
+          )}
+          <p>{selectedMarker ? selectedMarker.description : currentSystem.description}</p>
+
+          <ul className="body-facts">
+            {(selectedMarker ? selectedMarker.facts : currentSystem.facts).map(fact => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
 
         </div>
 
@@ -81,28 +114,34 @@ function Explore() {
         <div className="body-viewer">
           <div className="body-figure">
 
-            <img className="body-image" src={illustrationPath} alt={`Front view of the ${selectedLayer} system`} />
-
-            <button className="body-marker marker-head" type="button" aria-label="Learn about the brain" onClick={() => setSelectedPart('head')}/>
-
-            <button
-              className="body-marker marker-chest"
-              type="button"
-              aria-label="Learn about the heart and lungs"
-              onClick={() => setSelectedPart('chest')}
+            <img
+              className="body-image"
+              src={currentSystem.image}
+              alt={`Front view of the ${currentSystem.title.toLowerCase()}`}
             />
 
-            <button
-              className="body-marker marker-abdomen"
-              type="button"
-              aria-label="Learn about the digestive system"
-              onClick={() => setSelectedPart('abdomen')}
-            />
+            {currentSystem.markers.map(marker => (
+              <button
+                key={marker.id}
+                className="body-marker"
+                style={{
+                  top: marker.position.top,
+                  left: marker.position.left
+                }}
+
+                aria-label={`Learn about the ${marker.name}`}
+                aria-pressed={selectedPart === marker.id}
+                title={marker.name}
+                onClick={() => setSelectedPart(marker.id)}
+              />
+            ))}
 
           </div>
 
           <p className="viewer-caption">
-            Select a marker to explore a body region
+            {selectedMarker
+              ? `Selected: ${selectedMarker.name}`
+              : 'Select a marker to explore a body part'}
           </p>
 
         </div>
@@ -113,7 +152,6 @@ function Explore() {
           <button
             className="layer-toggle"
             id="layerToggle"
-            type="button"
             aria-expanded={layerOpen}
             aria-controls="layerMenu"
             onClick={() => setLayerOpen(!layerOpen)}
@@ -126,47 +164,17 @@ function Explore() {
 
               <p className="layer-menu-title">Body layers</p>
 
-              <button
-                className="layer-option is-selected"
-                type="button"
-                aria-pressed="true"
-                onClick={() => setSelectedLayer('muscular')}
-              >
-                Muscular system <span>Available</span>
-              </button>
+              {Object.entries(bodySystems).map(([layer, system]) => (
+                <button
+                  key={layer}
+                  className={`layer-option${selectedLayer === layer ? ' is-selected' : ''}`}
 
-              <button
-                className="layer-option"
-                type="button"
-                onClick={() => setSelectedLayer('skeletal')}
-              >
-                Skeletal system <span>Available</span>
-              </button>
-
-              <button
-                className="layer-option"
-                type="button"
-                onClick={() => setSelectedLayer('digestive')}
-              >
-                Digestive system <span>Available</span>
-              </button>
-
-              <button
-                className="layer-option"
-                type="button"
-                onClick={() => setSelectedLayer('circulatory')}
-              >
-                Circulatory system <span>Available</span>
-              </button>
-
-              <button
-                className="layer-option"
-                type="button"
-                onClick={() => setSelectedLayer('nervous')}
-              >
-                Nervous system <span>Available</span>
-              </button>
-
+                  aria-pressed={selectedLayer === layer}
+                  onClick={() => selectLayer(layer)}
+                >
+                  {system.title} <span>Available</span>
+                </button>
+              ))}
 
             </div>
           )}
