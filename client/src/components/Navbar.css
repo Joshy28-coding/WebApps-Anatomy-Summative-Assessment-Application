@@ -1,0 +1,92 @@
+.navigation-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fffafa;
+  border-bottom: 1px solid #f1e4e4;
+}
+
+.navigation-header-inner {
+  display: grid;
+  width: min(calc(100% - 64px), 1440px);
+  min-height: 84px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.navigation-logo {
+  color: var(--red-800);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+.main-nav {
+  display: grid;
+  width: 100%;
+  min-height: 52px;
+  grid-column: 2;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  padding: 5px;
+  border-radius: 999px;
+  background: "white";
+  box-shadow: 0 3px 4px rgba(80, 0, 0, 0.16);
+}
+
+.main-nav a {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  background: var(--red-50);
+  color: var(--red-800);
+}
+
+.main-nav a[aria-current="page"] {
+  background: var(--red-200);
+  color: var(--red-950);
+}
+
+.main-nav a:focus-visible {
+  outline: 3px solid var(--red-800);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .navigation-header-inner {
+    display: flex;
+    width: calc(100% - 32px);
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .main-nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .main-nav a {
+    font-size: 0.82rem;
+  }
+}
