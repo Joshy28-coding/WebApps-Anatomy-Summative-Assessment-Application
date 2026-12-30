@@ -7,9 +7,11 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     try {
         // Get notes from database
-        const getNotes = NoteModel.find({});
-        res.status(200).json(getNotes)
+        const notes = await NoteModel.find({});
+        res.status(200).json(notes);
     } catch (error) {
+        console.error("Retrieve notes failed:", error);
+        
         res.status(500).json({
             status: "error",
             message: "Unable to retrieve notes."        
@@ -21,62 +23,93 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
     try {
         // Create a new note based on schema model in NoteModel.js
-        const newNote = await NoteModel.create({
+        const noteData = {
             heading: req.body.heading,
-            linkPage: req.body.linkPage,
             description: req.body.description
-        });
+        };
+
+        if (req.body.linkedPartId !== undefined) {
+            noteData.linkedPartId = req.body.linkedPartId;
+        }
+        if (req.body.linkPage !== undefined) {
+            noteData.linkPage = req.body.linkPage;
+        }
+
+        const newNote = await NoteModel.create(noteData);
+        res.status(201).json(newNote);
     } catch (error) {
-        res.status(500).json({
+    console.error("Create note failed:", error);
+
+        res.status(400).json({
             status: "error",
             message: error.message
         });
     }
 });
 
-// Update
+// update
 router.patch('/:id', async (req, res) => {
     try {
-        const id = req.params.id
-        const updateNote = await NoteModel.findByIdAndUpdate(
-            id, 
-            req.body,
-            { new: true, runValidators: true } // Run requirements
-        );
+        const noteUpdates = {
+            heading: req.body.heading,
+            description: req.body.description
+        };
 
-        if (!product) {
-            return res.status(404).json({message: "Note not found"});
+        if (req.body.linkedPartId !== undefined) {
+            noteUpdates.linkedPartId = req.body.linkedPartId || null;
+        }
+        if (req.body.linkPage !== undefined) {
+            noteUpdates.linkPage = req.body.linkPage;
         }
 
-        const updatedNote = await NoteModel.findById(id);
+        const updatedNote = await NoteModel.findByIdAndUpdate(
+            req.params.id,
+            noteUpdates,
+            { new: true, runValidators: true }
+        );
+        if (!updatedNote) {
+            return res.status(404).json({
+                message: "Note not found."
+            });
+        }
+
         res.status(200).json(updatedNote);
 
     } catch (error) {
-        res.status(500).json({
+        console.error("Update note failed:", error);
+
+        res.status(400).json({
             status: "error",
             message: error.message
         });
     }
 });
 
-// Delete
+// delete
 router.delete('/:id', async (req, res) => {
     try {
-        const id = req.params.id
-        const updateNote = await NoteModel.findByIdAndDelete(id);
+        const deletedNote = await NoteModel.findByIdAndDelete(
+            req.params.id
+        );
 
-        if (!product) {
-            return res.status(404).json({message: "Note not found"});
+        if (!deletedNote) {
+            return res.status(404).json({
+                message: "Note not found."
+            });
         }
 
-        res.status(200).json({message: "Note deleted successfully"});
+        res.status(200).json({
+            message: "Note deleted successfully."
+        });
 
     } catch (error) {
-        res.status(500).json({
+        console.error("Delete note failed:", error);
+
+        res.status(400).json({
             status: "error",
             message: error.message
         });
     }
 });
 
-export default router
+export default router;

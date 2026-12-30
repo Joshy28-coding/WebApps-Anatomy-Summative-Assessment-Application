@@ -1,5 +1,16 @@
 import { useState, useEffect } from 'react'
 
+const anatomicalPartImages = {
+  Heart: '/resources/anatomical_heart.png',
+  Lungs: '/resources/anatomical_lungs.png',
+  Brain: '/resources/anatomical_brain.png',
+  'Biceps brachii': '/resources/anatomical_muscles.png',
+  Skull: '/resources/anatomical_skull.png',
+  'Rib cage': '/resources/anatomical_ribcage.png',
+  Stomach: '/resources/anatomical_stomach.png',
+  'Spinal cord': '/resources/anatomical_spine.png'
+}
+
 function Explore() {
   const [bodySystems, setBodySystems] = useState({})
   const [loading, setLoading] = useState(true)
@@ -10,6 +21,7 @@ function Explore() {
   const [selectedLayer, setSelectedLayer] = useState('muscular')
 
   useEffect(() => {
+    // Convert populated part records into the marker data used by the explorer.
     async function fetchBodySystems() {
       try {
         const response = await fetch('/api/body-systems')
@@ -20,20 +32,19 @@ function Explore() {
 
         const result = await response.json()
 
-        // Convert the returned systems into an object using their keys.
         const systemsByKey = Object.fromEntries(
           result.data.map(system => [
             system.key,
             {
               ...system,
 
-              // Convert database relationships into the marker format Explorer uses.
               markers: system.parts.map(item => ({
                 id: item.part._id,
                 name: item.part.name,
                 region: item.part.region,
                 description: item.part.description,
                 facts: item.part.facts,
+                image: anatomicalPartImages[item.part.name],
                 position: item.markerPosition
               }))
             }
@@ -52,17 +63,16 @@ function Explore() {
     fetchBodySystems()
   }, [])
 
+  // Marker IDs are system-specific, so changing layers clears the old selection.
   function selectLayer(layer) {
     setSelectedLayer(layer)
     setSelectedPart(null)
   }
 
-  // Display a message while the API request is running
   if (loading) {
     return <p>Loading body systems...</p>
   }
 
-  // Display an error if the API request fails
   if (error) {
     return <p>Error: {error}</p>
   }
@@ -91,8 +101,8 @@ function Explore() {
 
           <img
             className="info-image"
-            src={currentSystem.image}
-            alt={`${currentSystem.title} illustration`}
+            src={selectedMarker?.image || currentSystem.image}
+            alt={selectedMarker ? `${selectedMarker.name} illustration` : `${currentSystem.title} illustration`}
           />
           <p className="info-label">{currentSystem.title.toUpperCase()}</p>
 

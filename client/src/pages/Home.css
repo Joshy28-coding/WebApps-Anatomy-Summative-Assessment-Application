@@ -1,0 +1,257 @@
+.home-page {
+  padding: 40px 24px 64px;
+}
+
+.home-welcome,
+.home-explore-card,
+.home-feature,
+.home-notes {
+  width: min(100%, 1180px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.home-welcome {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fffafa;
+}
+
+.home-welcome-image {
+  width: 100%;
+  height: auto;
+}
+
+.home-explore-copy h2,
+.home-feature-title h2,
+.home-notes-heading h2 {
+  margin-bottom: 0;
+  color: #602d32;
+  font-family: var(--font-heading);
+}
+
+.home-explore-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+  margin-top: 40px;
+  margin-bottom: 72px;
+  border: 1px solid #f1e4e4;
+  border-radius: 20px;
+  background: #fffafa;
+}
+
+.home-explore-copy {
+  align-self: center;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.home-explore-copy h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.home-explore-copy > p:not(.home-eyebrow) {
+  max-width: 500px;
+  margin: 14px 0 20px;
+  color: #514346;
+}
+
+.home-pill-button,
+.home-round-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffc1c1;
+  color: #500000;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-pill-button:hover,
+.home-round-button:hover {
+  background: #ffdddd;
+}
+
+.home-pill-button span {
+  font-size: 1.1rem;
+}
+
+.home-explore-art {
+  display: grid;
+  min-height: 400px;
+  max-height: 430px;
+  place-items: center;
+  overflow: hidden;
+  padding: 12px;
+  background: #fffafa;
+}
+
+.home-explore-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.home-feature {
+  margin-bottom: 72px;
+}
+
+.home-feature-art {
+  width: min(100%, 960px);
+  aspect-ratio: 1440 / 656;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  background: #f1eeee;
+}
+
+.home-feature-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-feature-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-feature-title .home-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.home-feature-title h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.home-feature-description {
+  max-width: 560px;
+  margin: 6px 0 0;
+  color: #514346;
+  font-size: 0.92rem;
+}
+
+.home-feature-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-round-button {
+  width: 42px;
+  padding: 0;
+  background: #f1eeee;
+}
+
+.home-feature-progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.home-feature-progress span {
+  width: 14px;
+  height: 3px;
+  background: #d7caca;
+}
+
+.home-feature-progress span.is-active {
+  width: 24px;
+  background: #900c0c;
+}
+
+.home-notes-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.home-notes-heading h2 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.home-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border: 1px solid #f1e4e4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #602d32;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.home-view-all:hover {
+  background: #f1eeee;
+}
+
+.home-notes-message {
+  margin: 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f1eeee;
+  color: #514346;
+  text-align: center;
+}
+
+.home-notes-message[role="alert"] {
+  background: #fff0f0;
+  color: #900c0c;
+}
+
+.home-note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-note-card {
+  padding: 18px;
+  border: 1px solid #f1e4e4;
+  border-radius: 12px;
+  background: #fffafa;
+}
+
+.home-note-meta {
+  margin-bottom: 8px;
+  color: #900c0c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.home-note-card h3 {
+  margin-bottom: 6px;
+  color: #602d32;
+  font-size: 1.1rem;
+}
+
+.home-note-description {
+  margin-bottom: 10px;
+  color: #514346;
+  font-size: 0.88rem;
+}
+
+.home-pill-button:focus-visible,
+.home-round-button:focus-visible,
+.home-view-all:focus-visible {
+  outline: 3px solid #900c0c;
+  outline-offset: 3px;
+}

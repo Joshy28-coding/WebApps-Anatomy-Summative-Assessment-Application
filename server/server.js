@@ -1,7 +1,9 @@
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+
 import anatomyRoutes from "./routes/AnatomyRoutes.js";
+import noteRoutes from "./routes/NotesRoutes.js";
 import bodySystemRoutes from "./routes/BodySystemRoutes.js";
 
 // Load environment variables from .env
@@ -13,6 +15,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/api/anatomy", anatomyRoutes);
+app.use("/api/notes", noteRoutes);
 app.use("/api/body-systems", bodySystemRoutes);
 
 // Test route to check backend and database connection
